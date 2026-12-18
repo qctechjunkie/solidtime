@@ -67,6 +67,7 @@ services:
       - ${DOCKER_DATA_PATH}/app-storage:/var/www/html/storage/app
     networks:
       - solidtime-internal
+      - postgres-network
     # depends_on:
     #   database:
     #     condition: service_healthy
@@ -96,6 +97,8 @@ services:
       - ${DOCKER_DATA_PATH}/app-storage:/var/www/html/storage/app
     networks:
       - solidtime-internal
+      - postgres-network
+
     # depends_on:
     #   database:
     #     condition: service_healthy
@@ -160,3 +163,6 @@ services:
 networks:
   solidtime-internal:
     driver: bridge
+  postgres-network:
+    external: true
+    name: ${POSTGRES_NETWORK_NAME:?POSTGRES_NETWORK_NAME must be set}
