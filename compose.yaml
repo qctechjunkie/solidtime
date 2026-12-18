@@ -39,6 +39,7 @@ services:
       - ${DOCKER_DATA_PATH}/app-storage:/var/www/html/storage/app
     networks:
       - solidtime-internal
+      - postgres-network
     # depends_on:
     #   database:
     #     condition: service_healthy
