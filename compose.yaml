@@ -25,7 +25,7 @@ name: solidtime
 
 services:
   app:
-    image: solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
+    image: registry.on-premise.solidtime.io/solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
     container_name: solidtime-app
     restart: unless-stopped
     user: "1000:1000"
@@ -56,7 +56,7 @@ services:
         max-file: "3"
 
   scheduler:
-    image: solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
+    image: registry.on-premise.solidtime.io/solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
     container_name: solidtime-scheduler
     restart: unless-stopped
     user: "1000:1000"
@@ -85,7 +85,7 @@ services:
         max-file: "3"
 
   queue:
-    image: solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
+    image: registry.on-premise.solidtime.io/solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}
     container_name: solidtime-queue
     restart: unless-stopped
     user: "1000:1000"
